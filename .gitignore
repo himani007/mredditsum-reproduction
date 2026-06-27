@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data and model outputs (too big for git, and not ours to share)
+data/
+checkpoints/
+final_*_model/
+*.pt
+*.bin
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store

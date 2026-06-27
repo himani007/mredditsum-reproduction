@@ -1,0 +1,11 @@
+torch
+transformers
+datasets
+sentence-transformers
+scikit-learn
+accelerate
+evaluate
+rouge_score
+pandas
+tqdm
+numpy
