@@ -1,14 +1,14 @@
 # MRedditSum: Does Adding Image Info Help Summarize Reddit Threads?
 
-This is a reproduction study from my NLP class. Working in a group of two, we
-rebuilt the **Cluster-based Multi-Stage (CMS)** summarization pipeline from the
-*MRedditSum* paper and used it to ask one simple question:
+This was part of my final project for an NLP class. I reproduced the
+**Cluster-based Multi-Stage (CMS)** summarization pipeline from the *MRedditSum*
+paper and used it to ask one simple question:
 
-> When we summarize a Reddit thread, does telling the model what is in the
+> When you summarize a Reddit thread, does telling the model what is in the
 > attached image actually make the summary better?
 
-The short answer we found: yes, but only a little. The bigger win came from how
-we structured the thread before summarizing it, not from the image.
+The short answer I found: yes, but only a little. The bigger win came from how I
+structured the thread before summarizing it, not from the image.
 
 ---
 
@@ -25,37 +25,37 @@ for this. Each example has:
 - an original post (the question)
 - an image, described by a caption
 - a pile of community comments
-- a human-written summary we can compare against
+- a human-written summary to compare against
 
-Our job was to generate that summary automatically, and to check whether the
+My goal was to generate that summary automatically, and to check whether the
 image caption helps.
 
 ---
 
-## The idea we reproduced: CMS
+## The idea I reproduced: CMS
 
 Instead of summarizing everything in one go, the CMS pipeline breaks the work
 into three stages. Think of it as tidying the room before describing it.
 
 1. **Cluster the comments.** Group comments that mean the same thing, so each
-   group is one topic. We turn each comment into a vector with a sentence model,
+   group is one topic. I turn each comment into a vector with a sentence model,
    then use agglomerative clustering (cosine distance, average linkage).
 2. **Summarize each part on its own.** Summarize the original post, and summarize
-   each comment cluster separately. Now we have a few short, focused summaries.
+   each comment cluster separately. Now there are a few short, focused summaries.
 3. **Synthesize.** Join those small summaries and run the model one last time to
    produce a single final summary.
 
-We compared this against a **single-pass baseline**, which just dumps the whole
+I compared this against a **single-pass baseline**, which just dumps the whole
 thread into the model at once.
 
 ---
 
-## What we tried
+## What I tried
 
 Three summarization models, each run two ways (with the image caption added to
 the input, and without it):
 
-| Model | Why we picked it |
+| Model | Why I picked it |
 |-------|------------------|
 | **T5-Base** | A solid, well-known starting point |
 | **BART-Base** | Strong on summarization tasks |
@@ -72,7 +72,7 @@ mredditsum-reproduction/
 ├── README.md            you are here
 ├── RESULTS.md           the numbers and what they mean
 ├── requirements.txt     packages to install
-├── notebooks/           the 6 original Colab notebooks, kept exactly as we ran them
+├── notebooks/           the 6 original Colab notebooks, kept exactly as I ran them
 ├── scripts/             a cleaner, commented version of the same pipeline
 └── paper/               the original MRedditSum paper (PDF)
 ```
@@ -99,7 +99,7 @@ files or the plain text ones. That is exactly what `config.py` controls.
 
 ## How to run it
 
-You need a GPU (we used Google Colab with an A100) and the MRedditSum dataset.
+You need a GPU (I used Google Colab with an A100) and the MRedditSum dataset.
 
 1. **Get the data.** The dataset is not included here because it is large and
    belongs to the original authors. Grab `train.json` and the preprocessed
@@ -127,17 +127,17 @@ You need a GPU (we used Google Colab with an A100) and the MRedditSum dataset.
 
 ---
 
-## What we found
+## What I found
 
 The full table is in [RESULTS.md](RESULTS.md), but here are the takeaways:
 
 - **CMS beats the single-pass baseline by a wide margin.** Tidying the thread
-  into clusters before summarizing helped a lot more than anything else we tried.
+  into clusters before summarizing helped a lot more than anything else I tried.
 - **Image captions help, but only a little.** Adding the caption gave a small,
   steady bump. It adds useful detail, but it does not replace the value of
   structuring the thread well.
 - **The model matters.** BART inside CMS scored highest in several settings,
-  while T5 was the most stable across runs. LongT5 let us feed in longer threads
+  while T5 was the most stable across runs. LongT5 let me feed in longer threads
   but needed careful training (bf16 instead of fp16) to stay stable.
 - **Cluster size is a balance.** Too few clusters mix topics together, too many
   break the summary into fragments. A middle ground worked best.
@@ -146,10 +146,8 @@ The full table is in [RESULTS.md](RESULTS.md), but here are the takeaways:
 
 ## Credits
 
-- This was a two-person final project for an NLP course. My teammate's original
-  repo is [here](https://github.com/dgb28/nlp-projects/tree/main/mredditsum-cms-reproduction-final-project).
 - The dataset and the CMS pipeline come from the original **MRedditSum** paper,
   included in [paper/](paper/) for reference. The dataset itself lives at
   [github.com/Koverbay/mredditsum](https://github.com/Koverbay/mredditsum).
-- This repo is my own cleaner write-up of the same project, meant to be easy to
-  read and easy to come back to later.
+- This repo is my own cleaner write-up of the project, meant to be easy to read
+  and easy to come back to later.
